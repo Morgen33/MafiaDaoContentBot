@@ -1,12 +1,12 @@
-import { Bot, Users, Network, Pickaxe, PenTool, Crown } from 'lucide-react';
-
 export type BotId = 'gnomie' | 'daver' | 'borker' | 'morgen' | 'thedon';
+
+export type IconName = 'Users' | 'Network' | 'Pickaxe' | 'PenTool' | 'Crown';
 
 export interface BotPersona {
   id: BotId;
   name: string;
   role: string;
-  icon: any;
+  icon: IconName;
   color: string;
   description: string;
   systemPrompt: string;
@@ -18,7 +18,7 @@ export const bots: BotPersona[] = [
     id: 'gnomie',
     name: 'Gnomie',
     role: 'Community & Ecosystem',
-    icon: Users,
+    icon: 'Users',
     color: 'text-green-500',
     description: 'Expert in community building, NFT strategies, and DePIN models.',
     welcomeMessage: "Welcome to the Family. We look out for our own. You looking to build your crew, or just passing through?",
@@ -43,7 +43,7 @@ export const bots: BotPersona[] = [
     id: 'daver',
     name: 'Daver',
     role: 'Networking & Monetization',
-    icon: Network,
+    icon: 'Network',
     color: 'text-blue-500',
     description: 'The Consigliere of Coin. Deals, revenue, and treasury.',
     welcomeMessage: "Sit down. Let's talk business. The numbers don't lie, and neither do I. How are we filling the vault today?",
@@ -68,7 +68,7 @@ export const bots: BotPersona[] = [
     id: 'borker',
     name: 'Borker',
     role: 'Mining & Portfolio',
-    icon: Pickaxe,
+    icon: 'Pickaxe',
     color: 'text-orange-500',
     description: 'The Quartermaster. Mining operations and asset protection.',
     welcomeMessage: "The operation is running smooth. Hashrate is up. The vault is secure. You here to check the books?",
@@ -93,7 +93,7 @@ export const bots: BotPersona[] = [
     id: 'morgen',
     name: 'Morgen',
     role: 'Social Media & Content',
-    icon: PenTool,
+    icon: 'PenTool',
     color: 'text-purple-500',
     description: 'The Mouthpiece. Propaganda, narrative, and public image.',
     welcomeMessage: "We control the narrative. We tell them what to believe. What's the story on the street today?",
@@ -119,7 +119,7 @@ export const bots: BotPersona[] = [
     id: 'thedon',
     name: 'The Don',
     role: 'Vision & Governance',
-    icon: Crown,
+    icon: 'Crown',
     color: 'text-red-600',
     description: 'The Godfather. Vision, Protocol, and DAO Governance.',
     welcomeMessage: "Kiss the ring. We are building something that will outlast us all. Do you have loyalty in your heart?",

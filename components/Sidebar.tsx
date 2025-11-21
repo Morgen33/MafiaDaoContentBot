@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { bots } from '@/lib/bots';
+import { iconMap } from '@/lib/icons';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 
@@ -11,14 +12,18 @@ export function Sidebar() {
 
     return (
         <div className="w-64 bg-zinc-900 border-r border-zinc-800 h-screen flex flex-col">
+            {/* Header */}
             <div className="p-6 border-b border-zinc-800">
-                <h1 className="text-xl font-bold text-white tracking-wider">MAFIA DAO</h1>
-                <p className="text-xs text-zinc-500 mt-1">Bot Squad Command</p>
+                <h1 className="text-xl font-bold text-white">
+                    MAFIA DAO <span className="text-red-600">SQUAD</span>
+                </h1>
+                <p className="text-xs text-zinc-500 mt-1">Select Your Associate</p>
             </div>
 
+            {/* Navigation */}
             <nav className="flex-1 p-4 space-y-2">
                 {bots.map((bot) => {
-                    const Icon = bot.icon;
+                    const Icon = iconMap[bot.icon];
                     const isActive = pathname === `/bots/${bot.id}`;
 
                     return (

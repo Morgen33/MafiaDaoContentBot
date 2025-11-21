@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { bots } from '@/lib/bots';
+import { iconMap } from '@/lib/icons';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
@@ -32,7 +33,7 @@ export default function Home() {
         {/* Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {bots.map((bot, index) => {
-            const Icon = bot.icon;
+            const Icon = iconMap[bot.icon];
             const isDon = bot.id === 'thedon';
 
             return (

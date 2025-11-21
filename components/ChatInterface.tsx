@@ -2,9 +2,10 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { BotPersona } from '@/lib/bots';
-import { Send, User, Bot as BotIcon, Loader2 } from 'lucide-react';
+import { Send, User, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { iconMap } from '@/lib/icons';
 
 interface Message {
     id: string;
@@ -22,6 +23,8 @@ export function ChatInterface({ bot }: ChatInterfaceProps) {
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const messagesEndRef = useRef<HTMLDivElement>(null);
+
+    const Icon = iconMap[bot.icon];
 
     // Reset chat when bot changes
     useEffect(() => {
