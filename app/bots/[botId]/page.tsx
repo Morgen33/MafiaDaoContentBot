@@ -3,9 +3,9 @@ import { ChatInterface } from '@/components/ChatInterface';
 import { redirect } from 'next/navigation';
 
 interface BotPageProps {
-    params: {
+    params: Promise<{
         botId: string;
-    };
+    }>;
 }
 
 // Generate static params for all bots
@@ -15,8 +15,9 @@ export function generateStaticParams() {
     }));
 }
 
-export default function BotPage({ params }: BotPageProps) {
-    const bot = bots.find((b) => b.id === params.botId);
+export default async function BotPage({ params }: BotPageProps) {
+    const resolvedParams = await params;
+    const bot = bots.find((b) => b.id === resolvedParams.botId);
 
     if (!bot) {
         redirect('/');
